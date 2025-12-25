@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 100vw;
+      height: 100vh;
+      background: url(./bg.png) no-repeat;
+      background-size: cover;
+    }
+    .box {
+      width: 1920px;
+      height: 1080px;
+      position: fixed;
+      background-color: red;
+      transform-origin: left top;
+      left: 50%;
+      top: 50%;
+    }
+    .top {
+      width: 100px;
+      height: 100px;
+      background-color: pink;
+      margin-left: 50px;
+    }
+    .bottom {
+      width: 100px;
+      height: 100px;
+      background-color: rgb(23, 225, 101);
+      margin-left: 50px;
+      margin-top: 100px;
+    }
+  </style>
+  <body>
+    <div class="container">
+      <!-- box相当于给定的屏幕原型稿 -->
+      <div class="box">
+        <div class="top"></div>
+        <div class="bottom"></div>
+      </div>
+    </div>
+  </body>
+  <script>
+    /**
+     * 只有放大缩小box，它里面就跟着它一起放大缩小
+     */
+
+    // 控制屏幕放大缩小
+    let box = document.querySelector(".box")
+
+    // 由于上面 top 50% , left 50%，所以这里要还回去并且执行放大缩小比例
+    box.style.transform = `scale(${getScale()}) translate(-50%,-50%)`
+
+    // 计算缩放比例,例如原稿的比例是 1920:1080 == 16:9
+    function getScale(w = 1920, h = 1080) {
+      // 宽度放大缩小的比例
+      const ww = window.innerWidth / w
+      // 高度放大缩小的比例
+      const wh = window.innerHeight / h
+
+      // 永远返回最小的缩放比例
+      return ww < wh ? ww : wh
+    }
+
+    window.onresize = () => {
+      box.style.transform = `scale(${getScale()}) translate(-50%,-50%)`
+    }
+  </script>
+</html>

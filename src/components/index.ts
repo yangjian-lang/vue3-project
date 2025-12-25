@@ -1,0 +1,29 @@
+// 引入项目中全部的全局组件
+import SvgIcon from "components/SvgIcon/index.vue"
+import Pagination from "components/Pagination/index.vue"
+import Category from "components/Category/index.vue"
+// 引入element-plus提供全部图标组件
+import * as ElementPlusIconsVue from "@element-plus/icons-vue"
+import type { App, Component } from "vue"
+// 全局对象
+const allGloableComponent: { [name: string]: Component } = {
+  SvgIcon: SvgIcon,
+  Pagination,
+  Category,
+}
+
+// 暴露插件对象
+export default {
+  install(app: App) {
+    // 注册项目全部的全局组件
+    Object.keys(allGloableComponent).forEach((key) => {
+      // 注册为全局组件
+      app.component(key, allGloableComponent[key])
+    })
+
+    // element-plus提供图标注册为全局组件
+    for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+      app.component(key, component)
+    }
+  },
+}

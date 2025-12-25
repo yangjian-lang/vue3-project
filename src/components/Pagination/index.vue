@@ -1,5 +1,5 @@
 <template>
-  <h2>test</h2>
+  <div>分页器</div>
 </template>
 
 <script setup lang="ts"></script>

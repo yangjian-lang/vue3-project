@@ -1,0 +1,17 @@
+// 引入清除全局样式
+@import './reset.scss';
+
+// 滚动条设置
+::-webkit-scrollbar{
+    width: 10px;
+}
+// 滚动条底色
+::-webkit-scrollbar-track{
+    background-color: rgba(104, 106, 107, 0.795);
+}
+// 滚动条
+::-webkit-scrollbar-thumb{
+    width: .625rem;
+    background-color: rgba(255, 255, 255, 0.772);
+    border-radius: .625rem;
+}
